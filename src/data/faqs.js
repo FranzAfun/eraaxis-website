@@ -145,7 +145,7 @@ export const faqGroups = [
         id: "faq-location",
         question: "Where is ERA AXIS located?",
         answer:
-          "ERA AXIS is based in Essikado, Ghana, and supports learners, institutions, and partners through practical, hands-on learning pathways.",
+          "ERA AXIS is based in Takoradi, Ghana, and supports learners, institutions, and partners through practical, hands-on learning pathways.",
       },
     ],
   },

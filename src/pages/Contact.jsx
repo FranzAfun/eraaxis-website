@@ -66,7 +66,7 @@ const pillCls =
 const EMAIL_RE   = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Static fallbacks — used when bootstrap values are absent (matches Footer.jsx)
-const FALLBACK_ADDRESS = "ERA AXIS HQ – Essikado, Ghana";
+const FALLBACK_ADDRESS = "ERA AXIS Hub, Eric Warden Street, Anaji Estate, Takoradi, Ghana";
 const FALLBACK_EMAIL   = "support@eraaxis.com";
 const FALLBACK_PHONE   = "+233 59 353 5925";
 
@@ -545,15 +545,15 @@ export default function Contact() {
               Find us
             </p>
             <h2 className="text-2xl font-black leading-tight tracking-tight text-[var(--color-text-primary)] sm:text-3xl">
-              The ERA AXIS Hub, Takoradi.
+              The ERA AXIS Hub, Anaji Estate, Takoradi.
             </h2>
           </Reveal>
           <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border-soft)] shadow-[var(--shadow-soft)]">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3974.8793207774065!2d-1.7167443000000002!3d4.9597231!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfe77b000eec9f9b%3A0x26cc1a1276bcd1c1!2sERA%20Axis%20Hub!5e0!3m2!1sen!2sgh!4v1764130262261!5m2!1sen!2sgh"
-              title="ERA Axis Hub Google Map"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3138.4385091970307!2d-1.7777877577618026!3d4.939069559701297!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfe77984a72ed665%3A0x6b37c6049de21272!2sERA%20AXIS%20HUB!5e0!3m2!1sen!2sgh!4v1795262347480!5m2!1sen!2sgh"
+              title="Map: ERA AXIS Hub, Anaji Estate, Takoradi"
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
               className="h-[360px] w-full border-0 md:h-[420px]"
               allowFullScreen
             />
@@ -561,10 +561,10 @@ export default function Contact() {
 
           <div className="mt-5 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm font-medium text-[var(--color-text-secondary)]">
-              ERA Axis Hub &mdash; Takoradi, Ghana
+              ERA AXIS Hub &mdash; Eric Warden Street, Anaji Estate, Takoradi
             </p>
             <a
-              href="https://maps.app.goo.gl/GUM8jHMNA1q3vUDr5?g_st=atm"
+              href="https://maps.app.goo.gl/dHZT1bbovAwcy1f46"
               target="_blank"
               rel="noreferrer"
               className="btn-outline text-sm"
