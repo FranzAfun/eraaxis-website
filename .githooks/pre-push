@@ -1,0 +1,24 @@
+#!/bin/sh
+# Push guard (CONTRIBUTING.md, "Branches"). main and develop change only through
+# reviewed pull requests, so pushing to them (or deleting them) is refused.
+# Francis releases with ALLOW_MAIN_PUSH=1 (CONTRIBUTING.md, "Releases").
+# Installed by `npm install` / `npm ci` (scripts/install-git-hooks.mjs). GitHub
+# also protects both branches; this stops a mistake before it reaches GitHub.
+
+if [ "${ALLOW_MAIN_PUSH:-}" = "1" ]; then
+  exit 0
+fi
+
+while read -r local_ref local_oid remote_ref remote_oid
+do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/develop)
+      branch=${remote_ref#refs/heads/}
+      printf '%s\n' "Push refused: $branch only changes through a reviewed pull request (CONTRIBUTING.md)." >&2
+      printf '%s\n' "Push your own branch instead: git push -u origin HEAD" >&2
+      exit 1
+      ;;
+  esac
+done
+
+exit 0

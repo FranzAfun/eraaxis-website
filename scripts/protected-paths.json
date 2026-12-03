@@ -1,0 +1,116 @@
+{
+  "_about": "Files only Francis changes unless the task allows them. Read by scripts/check-scope.mjs (npm run check:scope). A match is a question for the PR, not a verdict. Patterns are repo-relative: * stays inside one folder, ** crosses folders, a trailing / means everything inside.",
+  "large": {
+    "files": 40,
+    "lines": 1500
+  },
+  "protected": [
+    {
+      "paths": [
+        "src/data/payments.js"
+      ],
+      "reason": "Prices, payment options, fees and totals: money, and what people are told they pay."
+    },
+    {
+      "paths": [
+        "src/pages/Privacy.jsx",
+        "src/components/ui/ConsentCheck.jsx",
+        "src/components/ui/PrivacyNotice.jsx"
+      ],
+      "reason": "Privacy policy and consent wording: legal text, registered with the Data Protection Commission."
+    },
+    {
+      "paths": [
+        "src/services/",
+        "docs/certificates/"
+      ],
+      "reason": "How the site talks to the EDOS API. A change here usually needs a matching change in EDOS; API_CONTRACT.md must stay identical to EDOS's copy."
+    },
+    {
+      "paths": [
+        "netlify/",
+        "netlify.toml",
+        "public/_headers",
+        "public/robots.txt",
+        "public/sitemap.xml",
+        "public/llms.txt",
+        "scripts/prerender-seo.js",
+        "src/data/seo.js"
+      ],
+      "reason": "Hosting, security headers (CSP), redirects, link previews and search-engine files: they affect every page and every shared link."
+    },
+    {
+      "paths": [
+        "src/styles/",
+        "src/index.css",
+        "docs/brand-colours.md",
+        "scripts/check-brand-contrast.js"
+      ],
+      "reason": "Colour tokens and their measured contrast (WCAG AA). New colours are Francis's to add."
+    },
+    {
+      "paths": [
+        "src/components/ui/",
+        "src/components/layout/",
+        "src/components/motion/",
+        "src/layouts/"
+      ],
+      "reason": "Shared controls, header and footer, the motion system and page layouts: every page uses them, and the motion system carries the speed (Lighthouse) budget."
+    },
+    {
+      "paths": [
+        "src/assets/brand/",
+        "public/fonts/",
+        "public/favicon.ico",
+        "public/favicon.png",
+        "public/og-card-2026.jpg",
+        "public/share/"
+      ],
+      "reason": "Brand assets, fonts and share images."
+    },
+    {
+      "paths": [
+        "src/assets/gallery/",
+        "src/assets/images/stories/",
+        "src/assets/images/about/",
+        "src/data/impactStories.js"
+      ],
+      "reason": "Photos and stories of real people. Each needs their consent (a parent's for under-18s), and anything in this public repository stays in its history for good."
+    },
+    {
+      "paths": [
+        "package.json",
+        "package-lock.json",
+        ".env.example",
+        "vite.config.js",
+        "eslint.config.js",
+        "index.html"
+      ],
+      "reason": "Packages, settings names and build configuration. New packages need Francis's OK in the issue first."
+    },
+    {
+      "paths": [
+        ".github/",
+        ".githooks/",
+        ".gitattributes",
+        ".gitignore",
+        "scripts/check-scope.mjs",
+        "scripts/install-git-hooks.mjs",
+        "scripts/protected-paths.json"
+      ],
+      "reason": "Repository tooling: the push guard, the scope report and the GitHub templates."
+    },
+    {
+      "paths": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "CONTRIBUTING.md",
+        "docs/SETUP.md",
+        "docs/REVIEWING.md",
+        "docs/templates/",
+        "docs/tasks/"
+      ],
+      "reason": "The project's rules and task briefs: Francis changes them."
+    }
+  ]
+}

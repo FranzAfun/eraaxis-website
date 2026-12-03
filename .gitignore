@@ -27,3 +27,6 @@ dist-ssr
 *.sw?
 .claude
 
+
+# Review drafts and local reports (docs/REVIEWING.md)
+/reports/
