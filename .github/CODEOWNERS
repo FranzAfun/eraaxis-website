@@ -1,0 +1,4 @@
+# Francis reviews every change; GitHub asks him on every pull request.
+# main and develop are protected on GitHub (no direct pushes). Protected paths:
+# scripts/protected-paths.json (npm run check:scope).
+*       @FranzAfun
