@@ -3,7 +3,7 @@
 ## Overview
 This is the official public frontend for ERA AXIS, Ghana's practical STEM and digital skills education platform (eraaxis.com). It presents programmes, the ERA Dev Board, partnerships, insights and the gallery, and takes sign-ups, payments, forms, attendance and certificate checks.
 
-Programmes, partners, insights, gallery, forms and certificates are managed in **EDOS** (the separate internal repo, `C:\Projects\www\edos`) and served from its API at `/api/website`. This site is a backend-driven frontend, not a static site. Sign-ups, dues, forms and contact messages post to the same backend, which sends the emails.
+Programmes, partners, insights, gallery, forms and certificates are managed in **EDOS** (ERA AXIS's internal system, a separate private repository) and served from its API at `/api/website`. This site is a backend-driven frontend, not a static site. Sign-ups, dues, forms and contact messages post to the same backend, which sends the emails.
 
 ## Tech Stack
 - React 19 + Vite
@@ -16,7 +16,7 @@ Programmes, partners, insights, gallery, forms and certificates are managed in *
 - Netlify (edge functions for link previews)
 
 ## Pages and Features
-- Home, About, Programmes (School STEM, Out-of-School Youth, Online Learning, ERA Digital Skills), Dev Board, Partners, Insights, Gallery, FAQ, Contact, Privacy
+- Home, About, Programmes (School STEM, Out-of-School Youth, ERA Digital Skills), Dev Board, Partners, Insights, Gallery, FAQ, Contact, Privacy
 - `/payments`: programme enrolment, Campus Chapter and monthly dues sign-ups (email confirmed by Google or code before paying), continue a payment, payment confirmation
 - `/forms/:slug`: forms built in EDOS's LMS (paid or free, file questions with Google Drive, school picker, consent tick)
 - Attendance sign-in with Google for LMS sessions
@@ -35,13 +35,17 @@ Programmes, partners, insights, gallery, forms and certificates are managed in *
 - `scripts`: `prerender-seo.js` (runs after build), `check-brand-contrast.js` (`npm run check:contrast`)
 - `docs/certificates/API_CONTRACT.md`: must stay byte-identical to EDOS's copy
 
+## Contributing
+Work is by assigned task only. Start with [CONTRIBUTING.md](CONTRIBUTING.md), then [AGENTS.md](AGENTS.md)
+(the rules for people and AI agents) and [docs/SETUP.md](docs/SETUP.md). `main` is released code;
+`develop` is where reviewed work comes together, and pull requests go there.
+
 ## Local Setup
+Full steps: [docs/SETUP.md](docs/SETUP.md).
 ```bash
-npm install
+npm ci
 npm run dev      # port 5174
-npm run lint
-npm test
-npm run build
+npm run check    # lint + tests + build
 ```
 
 ## Environment Variables
@@ -68,6 +72,11 @@ The three Google values are public by design (the API key is restricted to the P
 
 ## Release Checklist
 - Bump the version (fix releases bump the last number)
-- `npm run lint`, `npm test`, `npm run build`
+- `npm run check` (lint + tests + build)
 - Check pages and transitions on a phone and a desktop
 - Lighthouse on a production build (`vite preview`), never on the dev server
+- Fast-forward `main` to `develop` and push (CONTRIBUTING.md §8), then allow the Netlify build
+
+## Rights
+The code is public so it can be read; it isn't open source. © ERA AXIS, all rights reserved: the
+code, words, photos and brand may not be reused without written permission.
