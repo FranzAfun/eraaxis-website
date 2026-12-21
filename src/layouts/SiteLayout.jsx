@@ -32,7 +32,8 @@ export default function SiteLayout({ children }) {
   const season = useSeason();
   const { pathname } = useLocation();
   const { snowOff, reducedMotion, toggleSnow } = useSnow();
-  const snowAvailable = season === "christmas" && !reducedMotion && isSnowPage(pathname);
+  // Less motion: no falling snow, only the settled drifts (see SnowCanvas).
+  const snowAvailable = season === "christmas" && isSnowPage(pathname);
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-background)]">
       <Header season={season} />
@@ -43,7 +44,7 @@ export default function SiteLayout({ children }) {
           colour fills it rather than a white band above the footer. */}
       <main className="flex min-h-[100svh] flex-1 flex-col pt-20 [&>*:last-child]:grow [&>.contents>*:last-child]:grow">{children}</main>
       <Footer season={season} snowOff={snowOff} onToggleSnow={snowAvailable ? toggleSnow : undefined} />
-      {snowAvailable && !snowOff && <OptionalFeatureBoundary><SeasonalSnow /></OptionalFeatureBoundary>}
+      {snowAvailable && !snowOff && <OptionalFeatureBoundary><SeasonalSnow still={reducedMotion} /></OptionalFeatureBoundary>}
       <OptionalFeatureBoundary>
         <Suspense fallback={null}>
           <PrivacyNotice />

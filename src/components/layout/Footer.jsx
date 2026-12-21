@@ -112,7 +112,7 @@ export default function Footer({ season, snowOff, onToggleSnow }) {
   ].filter((s) => typeof s.href === "string" && s.href.trim().length > 0), [bootstrapSocials]);
 
   return (
-    <footer className="border-t border-white/[0.07] bg-[var(--color-background-dark)]">
+    <footer data-snow-ground="" className="relative border-t border-white/[0.07] bg-[var(--color-background-dark)]">
       <div className="container py-14 md:py-16 lg:py-20">
 
         {/* Newsletter row */}

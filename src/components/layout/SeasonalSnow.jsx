@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 
 const SnowCanvas = lazy(() => import("./SnowCanvas"));
 
-export default function SeasonalSnow() {
+export default function SeasonalSnow({ still = false }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -28,5 +28,5 @@ export default function SeasonalSnow() {
     };
   }, []);
 
-  return ready ? <Suspense fallback={null}><SnowCanvas /></Suspense> : null;
+  return ready ? <Suspense fallback={null}><SnowCanvas still={still} /></Suspense> : null;
 }
