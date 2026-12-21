@@ -5,7 +5,7 @@ import { resolveSeason } from "../shared/season.js";
 export default async (request, context) => {
   const response = await context.next();
   if (!wantsPreview(request.headers.get("user-agent"))) return response;
-  if (!(response.headers.get("content-type") || "").includes("text/html")) return response;
+  if (!(response.headers.get("content-type") || "").toLowerCase().includes("text/html")) return response;
   try {
     const now = new Date();
     if (resolveSeason({ now }) !== "christmas") return response;

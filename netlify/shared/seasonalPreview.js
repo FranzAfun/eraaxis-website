@@ -13,11 +13,13 @@ export function injectSeasonalPreview(html, { now, origin = "https://eraaxis.com
   return html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i, (head) => {
     const image = head.match(OG_IMAGE)?.[2];
     if (!image) return head;
-    const url = new URL(image, origin);
+    let url;
+    try { url = new URL(image, origin); }
+    catch { return head; }
     if ((url.origin !== origin && url.origin !== "https://eraaxis.com") ||
         url.pathname !== DEFAULT_CARD || url.search || url.hash) return head;
 
-    const christmas = image.replace(DEFAULT_CARD, CHRISTMAS_CARD);
+    const christmas = image.replace(/og-card-2026\.jpg$/, CHRISTMAS_CARD.slice(1));
     return head
       .replace(OG_IMAGE, (_, before, _content, after) => before + christmas + after)
       .replace(TWITTER_IMAGE, (_, before, _content, after) => before + christmas + after)

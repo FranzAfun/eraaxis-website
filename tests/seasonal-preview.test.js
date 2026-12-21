@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { injectSeasonalPreview } from "../netlify/shared/seasonalPreview.js";
-import { config } from "../netlify/edge-functions/seasonal-preview.js";
+import seasonalPreview, { config } from "../netlify/edge-functions/seasonal-preview.js";
 
 const christmas = new Date("2026-12-25T12:00:00Z");
 const summer = new Date("2026-07-01T12:00:00Z");
@@ -23,12 +23,27 @@ test("replace both default image URLs and append to the existing alt text during
 });
 
 test("preserve a page's own card, or any card outside the season", () => {
-  for (const image of ["/share/programmes.jpg", "https://example.invalid/og-card-2026.jpg"]) {
+  for (const image of ["/share/programmes.jpg", "https://example.invalid/og-card-2026.jpg", "http://["]) {
     const original = shell(image);
     assert.equal(injectSeasonalPreview(original, { now: christmas }), original);
   }
   const original = shell("https://eraaxis.com/og-card-2026.jpg");
   assert.equal(injectSeasonalPreview(original, { now: summer }), original);
+});
+
+test("the edge function leaves browser and non-HTML responses untouched", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: christmas });
+  const original = shell("https://eraaxis.com/og-card-2026.jpg");
+  const respond = (type) => new Response(original, { headers: { "content-type": type } });
+  const browser = new Request("https://eraaxis.com/?season=christmas", { headers: { "user-agent": "Mozilla/5.0 Chrome/131.0" } });
+  const bot = new Request("https://eraaxis.com/?season=off", { headers: { "user-agent": "Twitterbot/1.0" } });
+  const html = respond("text/html"), other = respond("application/json");
+  assert.equal(await seasonalPreview(browser, { next: async () => html }), html);
+  assert.equal(await seasonalPreview(bot, { next: async () => other }), other);
+  const updated = await seasonalPreview(bot, { next: async () => html });
+  assert.match(await updated.text(), /og-card-christmas-2026\.jpg/);
+  assert.match(updated.headers.get("vary"), /User-Agent/i);
+  assert.equal(await html.text(), original);
 });
 
 test("dynamic preview routes are excluded from the seasonal edge function", () => {
