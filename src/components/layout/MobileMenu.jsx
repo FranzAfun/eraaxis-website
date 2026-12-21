@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, NavLink } from "react-router-dom";
 import { ChevronRight, LifeBuoy, X } from "lucide-react";
-import logo from "../../assets/brand/logo-white.webp";
+import SeasonalLogo from "./SeasonalLogo";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -16,7 +16,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
  * `closing` stays mounted for the length of the exit, then unmounts and hands
  * focus back to the button that opened it.
  */
-export default function MobileMenu({ open, groups, onClose, returnFocusTo }) {
+export default function MobileMenu({ open, groups, onClose, returnFocusTo, season }) {
   const [phase, setPhase] = useState(open ? "open" : "closed");
   const [wasOpen, setWasOpen] = useState(open);
   const panelRef = useRef(null);
@@ -97,8 +97,8 @@ export default function MobileMenu({ open, groups, onClose, returnFocusTo }) {
         className="site-drawer fixed inset-y-0 right-0 z-[80] flex w-[86%] max-w-sm flex-col border-l border-[var(--header-scrolled-border)]"
       >
         <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
-          <Link to="/" onClick={onClose} className="flex items-center">
-            <img src={logo} alt="ERA AXIS" width={80} height={80} className="-my-3 h-16 w-auto" />
+          <Link to="/" onClick={onClose} className="relative flex items-center">
+            <SeasonalLogo season={season} className="-my-3 h-16 w-auto" hatPosition="-top-1.5" />
           </Link>
           <button
             ref={closeRef}

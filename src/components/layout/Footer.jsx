@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { MapPin, Mail, Phone } from "lucide-react";
-import logo from "../../assets/brand/logo-white.webp";
+import SeasonalLogo from "./SeasonalLogo";
 import linkedinImg  from "../../assets/social/linkedin.webp";
 import xImg         from "../../assets/social/x-logo.webp";
 import instagramImg from "../../assets/social/instagram.webp";
@@ -92,7 +92,7 @@ function SocialButton({ label, href, img }) {
   );
 }
 
-export default function Footer() {
+export default function Footer({ season, snowOff, onToggleSnow }) {
   const { settings, socials: bootstrapSocials } = useBootstrap();
   const { pathname } = useLocation();
   const showNewsletter = !NO_FOOTER_NEWSLETTER.some(page => page.test(pathname));
@@ -112,7 +112,7 @@ export default function Footer() {
   ].filter((s) => typeof s.href === "string" && s.href.trim().length > 0), [bootstrapSocials]);
 
   return (
-    <footer className="border-t border-white/[0.07] bg-[var(--color-background-dark)]">
+    <footer data-snow-ground="" className="relative border-t border-white/[0.07] bg-[var(--color-background-dark)]">
       <div className="container py-14 md:py-16 lg:py-20">
 
         {/* Newsletter row */}
@@ -135,16 +135,8 @@ export default function Footer() {
 
           {/* Brand block */}
           <div>
-            <Link to="/" className="mb-5 inline-flex" aria-label="ERA AXIS home">
-              <img
-                src={logo}
-                alt="ERA AXIS"
-                width={200}
-                height={80}
-                className="h-20 w-auto"
-                loading="lazy"
-                decoding="async"
-              />
+            <Link to="/" className="relative mb-5 inline-flex" aria-label="ERA AXIS home">
+              <SeasonalLogo season={season} className="h-20 w-auto" width={200} loading="lazy" />
             </Link>
             <p className="mb-3 max-w-[220px] text-sm leading-relaxed text-white/55">
               Practical STEM and digital skills education for African innovators.
@@ -240,6 +232,11 @@ export default function Footer() {
           <p className="text-xs text-white/60">
             Website by <span className="text-[var(--color-accent)]">ERA Technologies</span>.
           </p>
+          {onToggleSnow && (
+            <button type="button" onClick={onToggleSnow} className="rounded text-xs text-white/70 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              {snowOff ? "Snow on" : "Snow off"}
+            </button>
+          )}
         </div>
 
       </div>
