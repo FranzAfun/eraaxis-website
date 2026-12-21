@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { MapPin, Mail, Phone } from "lucide-react";
-import logo from "../../assets/brand/logo-white.webp";
+import SeasonalLogo from "./SeasonalLogo";
 import linkedinImg  from "../../assets/social/linkedin.webp";
 import xImg         from "../../assets/social/x-logo.webp";
 import instagramImg from "../../assets/social/instagram.webp";
@@ -92,7 +92,7 @@ function SocialButton({ label, href, img }) {
   );
 }
 
-export default function Footer() {
+export default function Footer({ season }) {
   const { settings, socials: bootstrapSocials } = useBootstrap();
   const { pathname } = useLocation();
   const showNewsletter = !NO_FOOTER_NEWSLETTER.some(page => page.test(pathname));
@@ -136,15 +136,7 @@ export default function Footer() {
           {/* Brand block */}
           <div>
             <Link to="/" className="mb-5 inline-flex" aria-label="ERA AXIS home">
-              <img
-                src={logo}
-                alt="ERA AXIS"
-                width={200}
-                height={80}
-                className="h-20 w-auto"
-                loading="lazy"
-                decoding="async"
-              />
+              <SeasonalLogo season={season} loading="lazy" />
             </Link>
             <p className="mb-3 max-w-[220px] text-sm leading-relaxed text-white/55">
               Practical STEM and digital skills education for African innovators.

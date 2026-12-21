@@ -1,6 +1,7 @@
 import { Component, Suspense, lazy } from "react";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
+import { useSeason } from "../hooks/useSeason";
 
 // Lazy + a local error boundary, not a plain top-level import: a browser
 // extension (ad/tracker blocker) blocking this one chunk must never be able
@@ -24,16 +25,17 @@ class PrivacyNoticeBoundary extends Component {
 }
 
 export default function SiteLayout({ children }) {
+  const season = useSeason();
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-background)]">
-      <Header />
+      <Header season={season} />
       {/* At least a screen tall, so the footer starts below the fold while a
           page's code is still arriving, instead of showing and then being
           pushed down (a layout shift Lighthouse counts). On a page shorter than
           that, its last section stretches to fill the space, so the page's own
           colour fills it rather than a white band above the footer. */}
       <main className="flex min-h-[100svh] flex-1 flex-col pt-20 [&>*:last-child]:grow [&>.contents>*:last-child]:grow">{children}</main>
-      <Footer />
+      <Footer season={season} />
       <PrivacyNoticeBoundary>
         <Suspense fallback={null}>
           <PrivacyNotice />

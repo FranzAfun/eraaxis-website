@@ -16,7 +16,7 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import logo from "../../assets/brand/logo-white.webp";
+import SeasonalLogo from "./SeasonalLogo";
 import useScrolled from "../../hooks/useScrolled";
 import MobileMenu from "./MobileMenu";
 
@@ -85,7 +85,7 @@ const linkClasses = ({ isActive }) =>
     isActive ? "text-[var(--color-accent)]" : "text-white/[0.82] hover:text-white",
   ].join(" ");
 
-export default function Header() {
+export default function Header({ season }) {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const [menuRoute, setMenuRoute] = useState(pathname);
@@ -108,15 +108,7 @@ export default function Header() {
       <div className="container flex h-16 items-center justify-between">
         {/* Brand */}
         <Link to="/" className="flex items-center">
-          <img
-            src={logo}
-            alt="ERA AXIS"
-            width={80}
-            height={80}
-            className="-my-2 h-20 w-auto"
-            loading="eager"
-            decoding="async"
-          />
+          <SeasonalLogo season={season} className="-my-2 size-20" loading="eager" />
         </Link>
 
         {/* Desktop nav */}
@@ -189,6 +181,7 @@ export default function Header() {
 
       <MobileMenu
         open={open}
+        season={season}
         groups={menuGroups}
         onClose={() => setOpen(false)}
         returnFocusTo={toggleRef}
