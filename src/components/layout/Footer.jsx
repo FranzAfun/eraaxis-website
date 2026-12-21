@@ -135,8 +135,8 @@ export default function Footer({ season, snowOff, onToggleSnow }) {
 
           {/* Brand block */}
           <div>
-            <Link to="/" className="mb-5 inline-flex" aria-label="ERA AXIS home">
-              <SeasonalLogo season={season} loading="lazy" />
+            <Link to="/" className="relative mb-5 inline-flex" aria-label="ERA AXIS home">
+              <SeasonalLogo season={season} className="h-20 w-auto" width={200} loading="lazy" />
             </Link>
             <p className="mb-3 max-w-[220px] text-sm leading-relaxed text-white/55">
               Practical STEM and digital skills education for African innovators.

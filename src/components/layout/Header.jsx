@@ -107,8 +107,8 @@ export default function Header({ season }) {
     >
       <div className="container flex h-16 items-center justify-between">
         {/* Brand */}
-        <Link to="/" className="flex items-center">
-          <SeasonalLogo season={season} className="-my-2 size-20" loading="eager" />
+        <Link to="/" className="relative flex items-center">
+          <SeasonalLogo season={season} className="-my-2 h-20 w-auto" loading="eager" hatPosition="top-0" />
         </Link>
 
         {/* Desktop nav */}

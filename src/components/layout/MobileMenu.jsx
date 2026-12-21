@@ -97,8 +97,8 @@ export default function MobileMenu({ open, groups, onClose, returnFocusTo, seaso
         className="site-drawer fixed inset-y-0 right-0 z-[80] flex w-[86%] max-w-sm flex-col border-l border-[var(--header-scrolled-border)]"
       >
         <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
-          <Link to="/" onClick={onClose} className="flex items-center">
-            <SeasonalLogo season={season} className="-my-3 size-16" />
+          <Link to="/" onClick={onClose} className="relative flex items-center">
+            <SeasonalLogo season={season} className="-my-3 h-16 w-auto" hatPosition="-top-1.5" />
           </Link>
           <button
             ref={closeRef}

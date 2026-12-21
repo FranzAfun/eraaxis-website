@@ -1,14 +1,14 @@
 import logo from "../../assets/brand/logo-white.webp";
 
-export default function SeasonalLogo({ season, className = "size-20", loading }) {
+export default function SeasonalLogo({ season, className, loading, width = 80, hatPosition = "top-[10%]" }) {
   return (
-    <span className={`relative inline-block shrink-0 ${className}`}>
+    <>
       <img
         src={logo}
         alt="ERA AXIS"
-        width={320}
-        height={320}
-        className="block size-full"
+        width={width}
+        height={80}
+        className={className}
         loading={loading}
         decoding="async"
       />
@@ -18,7 +18,7 @@ export default function SeasonalLogo({ season, className = "size-20", loading })
           aria-hidden="true"
           focusable="false"
           viewBox="0 0 40 34"
-          className="pointer-events-none absolute left-[12%] top-[10%] w-[34%]"
+          className={`pointer-events-none absolute left-[12%] w-[34%] ${hatPosition}`}
         >
           <g transform="rotate(-12 20 24)" stroke="var(--color-primary-deep)" strokeWidth="0.8" strokeLinejoin="round">
             <path d="M9 25 13 12Q16 2 23 7L35 20 32 26Z" fill="var(--color-field-danger)" />
@@ -27,6 +27,6 @@ export default function SeasonalLogo({ season, className = "size-20", loading })
           </g>
         </svg>
       )}
-    </span>
+    </>
   );
 }
