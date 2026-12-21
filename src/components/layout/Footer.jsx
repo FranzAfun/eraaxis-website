@@ -92,7 +92,7 @@ function SocialButton({ label, href, img }) {
   );
 }
 
-export default function Footer({ season }) {
+export default function Footer({ season, snowOff, onToggleSnow }) {
   const { settings, socials: bootstrapSocials } = useBootstrap();
   const { pathname } = useLocation();
   const showNewsletter = !NO_FOOTER_NEWSLETTER.some(page => page.test(pathname));
@@ -232,6 +232,11 @@ export default function Footer({ season }) {
           <p className="text-xs text-white/60">
             Website by <span className="text-[var(--color-accent)]">ERA Technologies</span>.
           </p>
+          {onToggleSnow && (
+            <button type="button" onClick={onToggleSnow} className="rounded text-xs text-white/70 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              {snowOff ? "Snow on" : "Snow off"}
+            </button>
+          )}
         </div>
 
       </div>
