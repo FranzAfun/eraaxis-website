@@ -4,7 +4,7 @@ import { getPageSeo } from "../data/seo";
 import privacySeal from "../assets/images/compliance/dpc-privacy-seal.webp";
 import privacySealLarge from "../assets/images/compliance/dpc-privacy-seal-large.webp";
 
-const LAST_UPDATED = { iso: "2026-11-06", label: "6 November 2026" };
+const LAST_UPDATED = { iso: "2026-12-25", label: "25 December 2026" };
 const CONTACT_EMAIL = "support@eraaxis.com";
 
 // The DPC registration, from the Certificate of Registration and Privacy Seal (Nov 2026).
@@ -27,6 +27,7 @@ const SECTIONS = [
   ["outside-ghana", "Information kept outside Ghana"],
   ["payments", "Payments"],
   ["certificates", "Certificates and public verification"],
+  ["apps", "Our apps"],
   ["retention", "How long we keep it"],
   ["security", "How we protect it"],
   ["cookies", "Cookies and storage on your device"],
@@ -60,11 +61,16 @@ const PURPOSES = [
 const PROVIDERS = [
   ["Amazon Web Services", "Hosts our servers and database", "Ireland (EU)"],
   ["Amazon Web Services", "Stores uploaded files and certificates, privately", "United States"],
+  ["Cloudflare", "Checks that sign-ups and sign-ins on the CivicVoice website come from people", "United States and worldwide"],
   ["Google", "Sign in with Google, and the Google Drive file picker on our forms", "United States"],
+  ["Google (Firebase)", "Sign-in and notifications (CivicVoice)", "United States and other countries"],
+  ["Google (Maps)", "Maps and addresses (CivicVoice)", "United States and other countries"],
   ["Google (Gemini)", "AI for our internal business insights. It receives summaries of our figures, never personal details of learners or customers", "United States"],
-  ["Netlify", "Hosts this website", "United States and worldwide"],
+  ["Google (Gemini)", "The AI helper in CivicVoice. It receives the title and description people type into a report, with phone numbers and email addresses removed", "United States and other countries"],
+  ["Netlify", "Hosts this website and the CivicVoice website", "United States and worldwide"],
   ["Namecheap Private Email", "Our email", "United States"],
   ["Speso", "Takes payments", "Ghana"],
+  ["Speso", "Sends SMS codes and staff links (CivicVoice)", "Ghana"],
 ];
 
 const RETENTION = [
@@ -79,13 +85,14 @@ const RETENTION = [
   ["Security and audit records", "3 years."],
   ["Staff records", "For the time you work with us, then 6 years."],
   ["Form answers saved in your browser", "Until you send or clear the form."],
+  ["App accounts and records", <>See each app&apos;s own notice. For CivicVoice, that is <CivicVoicePrivacyLink />.</>],
 ];
 
 const SECURITY = [
   "Only staff whose role needs it can see personal information, and important actions are recorded.",
   "Passwords are stored only in scrambled (hashed) form; staff sign-in uses secure cookies, protection against forged requests, and a screen lock.",
   "Every connection to our services is encrypted (HTTPS).",
-  "Uploaded files and certificates are kept in private storage, reachable only through our system.",
+  "Files uploaded to our forms, and certificates, are kept in private storage, reachable only through our system.",
   "Email addresses are confirmed with a one-time code or Google sign-in.",
   "Our public forms have limits and checks that stop spam and misuse.",
   "Payments go through our payment provider; we never see or store card or mobile money details.",
@@ -150,6 +157,14 @@ function MailLink() {
   );
 }
 
+function CivicVoicePrivacyLink() {
+  return (
+    <a href="https://civicvoice.eraaxis.com/privacy" className="font-semibold text-[var(--color-primary)] underline underline-offset-2">
+      https://civicvoice.eraaxis.com/privacy
+    </a>
+  );
+}
+
 export default function Privacy() {
   return (
     <>
@@ -196,6 +211,7 @@ export default function Privacy() {
                 "Younger learners need a parent or guardian to agree before they sign up.",
                 "You can ask to see, correct or delete your information at any time.",
                 "ERA AXIS Limited is registered with Ghana's Data Protection Commission.",
+                "Our apps, such as CivicVoice, follow this policy. Each app also has a short notice for anything extra it handles.",
               ]}
             />
           </div>
@@ -225,7 +241,7 @@ export default function Privacy() {
             and paying for programmes, our forms, attendance links, the newsletter,
             contacting us, and checking a certificate. It also covers the records we keep
             about learners in our internal system. We decide how this information is used,
-            which makes us its data controller.
+            which makes us its data controller. It also covers the apps we run, listed under Our apps.
           </Paragraph>
 
           <SectionHeading id="registration">2. Our registration with the Data Protection Commission</SectionHeading>
@@ -271,8 +287,7 @@ export default function Privacy() {
           <SectionHeading id="why">4. Why we use it</SectionHeading>
           <List items={PURPOSES} />
           <Paragraph>
-            We do not make decisions about you by automated means alone. Certificates, for
-            example, are approved by our staff.
+            We do not make important decisions about you by automated means alone. Certificates, for example, are approved by our staff. An app may set small automatic limits to stop misuse. Its own notice explains them, and you can ask a person to look again.
           </Paragraph>
 
           <SectionHeading id="children">5. Children and young learners</SectionHeading>
@@ -287,6 +302,7 @@ export default function Privacy() {
             A parent or guardian can ask to see, correct or delete a child&apos;s information
             in the same way as described under Your rights.
           </Paragraph>
+          <Paragraph>CivicVoice is for people aged 18 and over. This section is about our programmes.</Paragraph>
 
           <SectionHeading id="sharing">6. Who we share it with</SectionHeading>
           <Paragraph>
@@ -302,7 +318,7 @@ export default function Privacy() {
 
           <SectionHeading id="outside-ghana">7. Information kept outside Ghana</SectionHeading>
           <Paragraph>
-            Some of our providers keep information in Ireland (EU) and the United States, as
+            Some of our providers keep information in Ireland (EU), the United States and other countries, as
             listed above. We use established providers, every connection is encrypted, and
             access is limited to the people and systems that need it.
           </Paragraph>
@@ -323,20 +339,30 @@ export default function Privacy() {
             was issued, and whether it is still valid. Nothing else about you is shown.
           </Paragraph>
 
-          <SectionHeading id="retention">10. How long we keep it</SectionHeading>
+          <SectionHeading id="apps">10. Our apps</SectionHeading>
+          <Paragraph>
+            We also build and run apps. This policy applies to each of them. Each app has its own short notice for the extra information it handles. Where an app&apos;s notice is more specific than this policy, the notice applies to that app.
+          </Paragraph>
+          <h3 className="mb-3 mt-8 text-lg font-bold leading-snug text-[var(--color-text-primary)]">CivicVoice</h3>
+          <Paragraph>
+            Lets people in Ghana report civic issues, such as damaged roads or broken streetlights, and follow them as they are passed to the assembly, ministry or maintenance team responsible. Because of this, it also handles report locations, photos and a reporting trust rating, and gives reviewed reports a public page that never shows who sent them. Read the CivicVoice privacy notice at{" "}
+            <CivicVoicePrivacyLink />.
+          </Paragraph>
+
+          <SectionHeading id="retention">11. How long we keep it</SectionHeading>
           <Pairs rows={RETENTION} />
           <Paragraph>
             When a period ends, we delete the information or make it anonymous.
           </Paragraph>
 
-          <SectionHeading id="security">11. How we protect it</SectionHeading>
+          <SectionHeading id="security">12. How we protect it</SectionHeading>
           <List items={SECURITY} />
           <Paragraph>
             If a data breach ever puts your information at risk, we will tell the Data
             Protection Commission and the people affected, as the law requires.
           </Paragraph>
 
-          <SectionHeading id="cookies">12. Cookies and storage on your device</SectionHeading>
+          <SectionHeading id="cookies">13. Cookies and storage on your device</SectionHeading>
           <Paragraph>
             This website uses no tracking, analytics or advertising cookies, and our fonts are
             served from our own site. We keep only these small items in your browser, and they
@@ -350,7 +376,7 @@ export default function Privacy() {
             notice first.
           </Paragraph>
 
-          <SectionHeading id="rights">13. Your rights</SectionHeading>
+          <SectionHeading id="rights">14. Your rights</SectionHeading>
           <Paragraph>
             Under the Data Protection Act, 2012 (Act 843), you can:
           </Paragraph>
@@ -361,7 +387,7 @@ export default function Privacy() {
             soon as we can, and within the time the law allows.
           </Paragraph>
 
-          <SectionHeading id="complaints">14. Complaints</SectionHeading>
+          <SectionHeading id="complaints">15. Complaints</SectionHeading>
           <Paragraph>
             If you are unhappy with how we have handled your information, please tell us first
             at <MailLink /> so we can put it right. You can also complain to the Data Protection
@@ -372,19 +398,19 @@ export default function Privacy() {
             or call 0302 222 929.
           </Paragraph>
 
-          <SectionHeading id="changes">15. Changes to this policy</SectionHeading>
+          <SectionHeading id="changes">16. Changes to this policy</SectionHeading>
           <Paragraph>
             When we change how we handle information, we update this page and the date at the
             top. Important changes will also be announced on this website.
           </Paragraph>
 
-          <SectionHeading id="contact">16. Contact us</SectionHeading>
+          <SectionHeading id="contact">17. Contact us</SectionHeading>
           <Paragraph>
             Questions about this policy or your information: email <MailLink />, use our{" "}
             <Link to="/contact" className="font-semibold text-[var(--color-primary)] underline underline-offset-2">
               Contact page
             </Link>
-            , or write to ERA AXIS Limited, HNO. A1205, Sekondi, Western Region, Ghana.
+            , or write to ERA AXIS Limited, ERA AXIS Hub, Eric Warden Street, Anaji Estate, Takoradi, Ghana.
           </Paragraph>
         </div>
       </section>
